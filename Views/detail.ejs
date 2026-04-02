@@ -1,0 +1,29 @@
+<%- include('layouts/header') %>
+<%- include('layouts/navbar') %>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <img src="<%= item.image %>" class="card-img-top" alt="<%= item.name %>">
+                
+                <div class="card-body p-4">
+                    <h2 class="card-title text-primary"><%= item.name %></h2>
+                    <hr>
+                    <p class="lead"><%= item.description %></p>
+                    <h4 class="text-danger">Giá tour: <%= item.price %> VNĐ</h4>
+                    
+                    <% if (item.hot) { %>
+                        <div class="alert alert-warning">🔥 Đây là tour du lịch được yêu thích nhất hiện nay!</div>
+                    <% } %>
+
+                    <div class="mt-4">
+                        <a href="/list" class="btn btn-outline-secondary">Quay lại danh sách</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('layouts/footer') %>

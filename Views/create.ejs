@@ -1,0 +1,11 @@
+<%- include('layouts/header') %>
+<%- include('layouts/navbar') %>
+<div class="container my-5">
+    <h2>Thêm bài viết mới</h2>
+    <form action="/create" method="POST">
+        <input type="text" name="title" class="form-control mb-3" placeholder="Tiêu đề" required>
+        <textarea name="body" class="form-control mb-3" placeholder="Nội dung" required></textarea>
+        <button type="submit" class="btn btn-success">Lưu bài viết</button>
+    </form>
+</div>
+<%- include('layouts/footer') %>

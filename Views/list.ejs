@@ -1,0 +1,34 @@
+<%- include('layouts/header') %>
+<%- include('layouts/navbar') %>
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4"><%= title %></h1>
+    
+    <div class="row">
+        <% items.forEach(item => { %>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="<%= item.image || 'https://via.placeholder.com/300' %>" class="card-img-top" alt="...">
+                    
+                    <div class="card-body">
+                        <h5 class="card-title"><%= item.name %></h5>
+                        <p class="card-text text-muted"><%= item.description %></p>
+                        <p><strong>Giá:</strong> <%= item.price %> VNĐ</p>
+
+                        <% if (item.hot) { %>
+                            <span class="badge bg-danger mb-3">🔥 Nổi bật</span>
+                        <% } else { %>
+                            <span class="badge bg-secondary mb-3">Bình thường</span>
+                        <% } %>
+
+                        <div class="mt-auto">
+                            <a href="/detail/<%= item.id %>" class="btn btn-primary w-100">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</div>
+
+<%- include('layouts/footer') %>
